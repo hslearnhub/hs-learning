@@ -1,0 +1,9 @@
+{
+  "name": "H&S — Learn. Explore. Grow.",
+  "short_name": "H&S",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffafd",
+  "theme_color": "#fff3f8",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

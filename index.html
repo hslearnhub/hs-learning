@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f8">
+  <meta name="description" content="H&S — Learn. Explore. Grow. An educational space for curious minds.">
+  <title>H&S — Learn. Explore. Grow.</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--pink:#e879a8;--deep:#9d426c;--pale:#fff3f8;--rose:#fce1ed;--ink:#332633;--muted:#796a76;--white:#fff;--line:#f2dce7;--shadow:0 12px 35px #8c42601a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffafd;color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+    header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;color:var(--deep);text-decoration:none}.logo{width:39px;height:39px;border-radius:14px;background:var(--rose);display:grid;place-items:center}
+    nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:650}nav a:hover{color:var(--deep)}
+    .hero{padding:65px 0 45px;background:radial-gradient(circle at 88% 15%,#f9dce9 0,transparent 27%),linear-gradient(135deg,#fff5f9,#fff 62%)}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:35px;align-items:center}
+    .eyebrow{color:var(--deep);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.04;letter-spacing:-.05em;margin:14px 0}.hero h1 span{color:var(--pink)}.hero p{color:var(--muted);font-size:1.1rem;max-width:590px}
+    .btn{border:0;border-radius:14px;padding:12px 19px;background:var(--deep);color:white;font-weight:750;box-shadow:0 7px 18px #9d426c30}.btn.secondary{background:white;color:var(--deep);border:1px solid var(--line);box-shadow:none}.hero-art{min-height:255px;border-radius:35px;background:linear-gradient(145deg,#fbe2ed,#fff);display:grid;place-items:center;font-size:7rem;box-shadow:var(--shadow);transform:rotate(2deg)}
+    section{padding:52px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.section-head h2{margin:5px 0;font-size:2rem;letter-spacing:-.03em}.sub{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.subject-icon{width:48px;height:48px;border-radius:16px;background:var(--pale);display:grid;place-items:center;font-size:1.55rem}.card h3{margin:13px 0 5px}.card p{margin:0;color:var(--muted);font-size:.94rem}.tag{display:inline-block;margin-top:14px;padding:5px 10px;border-radius:99px;background:var(--pale);color:var(--deep);font-size:.78rem;font-weight:750}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:19px}.feature strong{display:block;margin:7px 0}.feature p{margin:0;color:var(--muted);font-size:.9rem}
+    .lesson-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.lesson{background:white;border:1px solid var(--line);border-radius:22px;padding:22px}.lesson h3{margin-top:0}.lesson ul{padding-left:20px;color:var(--muted)}
+    .quiz-q{font-weight:800;margin:8px 0 13px}.answers{display:grid;gap:9px}.answers button{border:1px solid var(--line);background:#fffafd;border-radius:12px;padding:10px;text-align:left;color:var(--ink)}.answers button:hover{border-color:var(--pink);background:var(--pale)}.feedback{font-weight:750;min-height:26px;margin-top:10px;color:var(--deep)}
+    .word-box{background:linear-gradient(130deg,#fff0f6,#fff);border:1px solid var(--line);border-radius:24px;padding:25px}.word{font-size:2.25rem;color:var(--deep);font-weight:900}.profile-row{display:flex;gap:14px;flex-wrap:wrap}.stat{flex:1;min-width:120px;background:var(--pale);padding:15px;border-radius:16px}.stat b{display:block;font-size:1.7rem;color:var(--deep)}
+    .ask{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.ask input{flex:1;min-width:190px;border:1px solid var(--line);border-radius:12px;padding:12px}.answer-box{margin-top:12px;background:#fff5f9;border-radius:14px;padding:14px;color:var(--muted);min-height:52px}
+    footer{padding:30px 0;background:#fff2f7;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+    @media(max-width:760px){.hero-grid,.lesson-layout{grid-template-columns:1fr}.hero-art{min-height:170px;font-size:5rem}.grid,.feature-grid{grid-template-columns:1fr 1fr}nav{gap:10px}nav a{font-size:.8rem}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}}
+    @media(max-width:480px){.grid,.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero{padding-top:42px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span class="logo">🌸</span> H&amp;S</a>
+  <nav><a href="#academy">Academy</a><a href="#quizzes">Quizzes</a><a href="#word">Word of Day</a><a href="#library">Library</a><a href="#profile">My Profile</a></nav>
+</div></header>
+<main id="home">
+  <div class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">A little learning, every day</div><h1>Learn. <span>Explore.</span><br>Grow.</h1>
+      <p>Welcome to H&amp;S — a friendly learning space for curious kids and teenagers. Discover new ideas, practise skills and grow at your own pace.</p>
+      <a href="#academy"><button class="btn">Start exploring ✨</button></a>
+    </div><div class="hero-art" aria-label="Flower illustration">🌷📚</div>
+  </div></div>
+
+  <section id="academy"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">H&amp;S Academy</div><h2>What are you curious about?</h2><p class="sub">Choose a subject and start with a mini lesson.</p></div></div>
+    <div class="grid">
+      <article class="card"><div class="subject-icon">🧪</div><h3>Science &amp; Technology</h3><p>Explore biology, physics, chemistry, space, inventions and AI.</p><span class="tag">Discover how things work</span></article>
+      <article class="card"><div class="subject-icon">🌍</div><h3>History &amp; Geography</h3><p>Learn about countries, cultures, maps and important events.</p><span class="tag">Understand our world</span></article>
+      <article class="card"><div class="subject-icon">📖</div><h3>Languages &amp; Literature</h3><p>Build vocabulary, grammar, writing and reading skills.</p><span class="tag">Find your words</span></article>
+      <article class="card"><div class="subject-icon">💡</div><h3>Money &amp; Life Skills</h3><p>Practise budgeting, communication and everyday decisions.</p><span class="tag">Skills for life</span></article>
+      <article class="card"><div class="subject-icon">🌱</div><h3>Psychology &amp; Personal Growth</h3><p>Understand emotions, habits, confidence and how people learn.</p><span class="tag">Know yourself</span></article>
+      <article class="card"><div class="subject-icon">➗</div><h3>Mathematics &amp; Logic</h3><p>Try maths, puzzles, patterns and logical reasoning.</p><span class="tag">Think it through</span></article>
+    </div>
+  </div></section>
+
+  <section style="background:#fff5f9"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">A quick lesson</div><h2>Little ideas, big discoveries</h2></div></div>
+    <div class="lesson-layout">
+      <article class="lesson"><h3>🌿 Science: Why do plants need sunlight?</h3><p>Plants use light energy to make their own food through a process called <b>photosynthesis</b>.</p><ul><li>Roots absorb water from the soil.</li><li>Leaves take in carbon dioxide from the air.</li><li>Chlorophyll helps capture light energy.</li></ul><p class="sub">Remember: sunlight provides energy for the process.</p></article>
+      <article class="lesson"><h3>🗣️ English: Make your vocabulary stronger</h3><p><b>Curious</b> means eager to know or learn something.</p><p>Example: “I was curious about how the stars form.”</p><p><b>Try it:</b> Make a sentence using the word curious, then explain what made you curious.</p></article>
+    </div>
+  </div></section>
+
+  <section id="quizzes"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Quiz battles</div><h2>Test what you know</h2><p class="sub">Try this quick question and earn points.</p></div></div>
+    <div class="card" style="max-width:650px"><div class="tag">Science · Question 1</div><div class="quiz-q">Which part of a plant usually absorbs water from the soil?</div>
+      <div class="answers"><button onclick="answer(false)">A. Flower</button><button onclick="answer(true)">B. Roots</button><button onclick="answer(false)">C. Fruit</button></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <section id="word"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Word of the day</div><h2>Grow your English</h2></div></div>
+    <div class="word-box"><div class="word">Resilient</div><p><b>Meaning:</b> Able to recover, adapt or keep going after difficulties.</p><p><b>Example:</b> “The resilient team learned from its mistakes and tried again.”</p></div>
+  </div></section>
+
+  <section id="library" style="background:#fff5f9"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Digital library</div><h2>Quick revision notes</h2><p class="sub">A starter shelf of useful reminders.</p></div></div>
+    <div class="grid">
+      <article class="card"><div class="subject-icon">⚛️</div><h3>Science notes</h3><p><b>Atom:</b> The basic unit of an element. Atoms contain protons, neutrons and electrons.</p></article>
+      <article class="card"><div class="subject-icon">🧭</div><h3>Geography notes</h3><p><b>Climate:</b> The average weather conditions of a place over a long period.</p></article>
+      <article class="card"><div class="subject-icon">🧠</div><h3>Maths reminder</h3><p><b>Mean:</b> Add all values, then divide by the number of values.</p></article>
+    </div>
+  </div></section>
+
+  <section id="profile"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">My learning profile</div><h2>Your progress</h2><p class="sub">This demo saves your points on this device only.</p></div></div>
+    <div class="profile-row"><div class="stat"><b id="points">0</b><span>Points earned</span></div><div class="stat"><b id="correct">0</b><span>Correct answers</span></div><div class="stat"><b>🌸</b><span>Curious learner</span></div></div>
+  </div></section>
+
+  <section style="background:#fff5f9"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Ask H&amp;S</div><h2>Ask a learning question</h2><p class="sub">This starter version gives a few prepared explanations.</p></div></div>
+    <div class="card"><p>Try asking: “What is photosynthesis?”, “What is a noun?” or “What is a budget?”</p>
+      <div class="ask"><input id="askInput" placeholder="Type a learning question..." aria-label="Learning question"><button class="btn" onclick="askHS()">Ask H&amp;S</button></div>
+      <div class="answer-box" id="askAnswer" aria-live="polite">Your explanation will appear here.</div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><b>H&amp;S</b> · Learn. Explore. Grow. <br><small>Made for curious minds, of every background.</small></div></footer>
+<script>
+let points=Number(localStorage.getItem('hsPoints')||0), correct=Number(localStorage.getItem('hsCorrect')||0);
+function refresh(){document.getElementById('points').textContent=points;document.getElementById('correct').textContent=correct}
+function answer(ok){const f=document.getElementById('feedback');if(ok){f.textContent='Correct! Roots absorb water. +10 points 🌸';points+=10;correct++;localStorage.setItem('hsPoints',points);localStorage.setItem('hsCorrect',correct);refresh()}else{f.textContent='Not quite — think about the part that grows underground. Try again!'}}
+function askHS(){const q=document.getElementById('askInput').value.toLowerCase();let a='That is a great question! This demo does not have a live AI tutor yet. Try a question about photosynthesis, nouns or budgeting.';if(q.includes('photo'))a='Photosynthesis is the process plants use to turn light energy, water and carbon dioxide into sugars. Oxygen is released during the process.';else if(q.includes('noun'))a='A noun is a word that names a person, place, thing or idea. Examples: student, Ethiopia, book and kindness.';else if(q.includes('budget'))a='A budget is a simple plan for how to use money. It helps you compare the money you have with the money you plan to spend and save.';document.getElementById('askAnswer').textContent=a}
+refresh();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
